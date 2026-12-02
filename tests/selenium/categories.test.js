@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const { Builder, By, until } = require('selenium-webdriver');
 const chrome = require('selenium-webdriver/chrome');
 const assert = require('assert');
@@ -22,8 +24,8 @@ describe('Pruebas automatizadas - Gestión de categorías', function () {
         By.xpath(`//tr[td[normalize-space()="${name}"]]`);
 
     async function login() {
-        await driver.findElement(By.id('username')).sendKeys('admin');
-        await driver.findElement(By.id('password')).sendKeys('Admin123*');
+        await driver.findElement(By.id('username')).sendKeys(process.env.ADMIN_USER);
+        await driver.findElement(By.id('password')).sendKeys(process.env.ADMIN_PASSWORD);
         await driver.findElement(By.id('loginButton')).click();
 
         await driver.wait(

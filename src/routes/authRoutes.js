@@ -5,8 +5,8 @@ const bcrypt = require('bcryptjs');
 const router = express.Router();
 
 // Credenciales académicas de demostración
-const ADMIN_USER = 'admin';
-const ADMIN_PASSWORD_HASH = bcrypt.hashSync('Admin123*', 10);
+const ADMIN_USER = process.env.ADMIN_USER || 'Oscar';
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH;
 
 // Iniciar sesión
 router.post('/login', async (req, res) => {
