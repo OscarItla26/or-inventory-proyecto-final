@@ -1,26 +1,34 @@
 {
-  "name": "sistema-gestion-inventario-oscarrojas",
+  "name": "or-inventory-selenium-tests",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "mocha \"tests/selenium/**/*.test.js\" --reporter mochawesome",
+    "test:selenium": "mocha \"tests/selenium/**/*.test.js\" --reporter mochawesome --reporter-options reportDir=tests/reports,reportFilename=selenium-report,html=true,json=true",
     "dev": "node --watch server.js",
     "start": "node server.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OscarItla26/sistema-gestion-inventario-OscarRojas.git"
+    "url": "git+https://github.com/OscarItla26/or-inventory-selenium-tests.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/OscarItla26/sistema-gestion-inventario-OscarRojas/issues"
+    "url": "https://github.com/OscarItla26/or-inventory-selenium-tests/issues"
   },
-  "homepage": "https://github.com/OscarItla26/sistema-gestion-inventario-OscarRojas#readme",
+  "homepage": "https://github.com/OscarItla26/or-inventory-selenium-tests#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  },
+  "devDependencies": {
+    "mocha": "^12.0.3",
+    "mochawesome": "^8.1.1",
+    "selenium-webdriver": "^4.54.0"
   }
 }

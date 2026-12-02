@@ -1,5 +1,7 @@
+
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
 const db = require('./src/config/database');
 
 // Importar rutas
@@ -14,23 +16,75 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Rutas de la API
-app.use('/api/products', productRoutes);
-app.use('/api/categories', categoryRoutes);
-app.use('/api/movements', movementRoutes);
+// Configuración de sesiones
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'or-inventory-secret-academico',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: false,
+        sameSite: 'lax',
+        maxAge: 1000 * 60 * 60
+    }
+}));
 
-// Archivos estáticos del frontend
-app.use(express.static(path.join(__dirname, 'src/public')));
+// Middleware de autenticación
+function requireAuth(req, res, next) {
+    if (!req.session.user) {
+        return res.status(401).json({
+            success: false,
+            message: 'Debes iniciar sesión para acceder.'
+        });
+    }
 
-// Ruta para comprobar el funcionamiento del servidor
+    next();
+}
+
+// Ruta principal: mostrar Login o Dashboard
+app.get('/', (req, res) => {
+    if (!req.session.user) {
+        return res.sendFile(
+            path.join(__dirname, 'src/public/login.html')
+        );
+    }
+
+    res.sendFile(
+        path.join(__dirname, 'src/public/index.html')
+    );
+});
+
+// Proteger el acceso directo al dashboard
+app.get('/index.html', requireAuth, (req, res) => {
+    res.sendFile(
+        path.join(__dirname, 'src/public/index.html')
+    );
+});
+
+// Archivos estáticos
+app.use(express.static(path.join(__dirname, 'src/public'), {
+    index: false
+}));
+
+
+// Rutas de autenticación
+const authRoutes = require('./src/routes/authRoutes');
+app.use('/api/auth', authRoutes);
+
+// Rutas protegidas
+app.use('/api/products', requireAuth, productRoutes);
+app.use('/api/categories', requireAuth, categoryRoutes);
+app.use('/api/movements', requireAuth, movementRoutes);
+
+// Comprobar servidor
 app.get('/api/health', (req, res) => {
-  res.json({
-    success: true,
-    message: 'Sistema de Gestión de Inventario funcionando correctamente'
-  });
+    res.json({
+        success: true,
+        message: 'Sistema de Gestión de Inventario funcionando correctamente'
+    });
 });
 
 // Iniciar servidor
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Servidor iniciado en http://localhost:${PORT}`);
+    console.log(`Servidor iniciado en http://localhost:${PORT}`);
 });
