@@ -1,7 +1,7 @@
 {
-  "name": "or-inventory-selenium-tests",
+  "name": "or-inventory-proyecto-final",
   "version": "1.0.0",
-  "description": "",
+  "description": "Sistema de gestión de inventario con pruebas automatizadas Selenium.",
   "main": "index.js",
   "scripts": {
     "test": "mocha \"tests/selenium/**/*.test.js\" --reporter mochawesome",
@@ -11,15 +11,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OscarItla26/or-inventory-selenium-tests.git"
+    "url": "git+https://github.com/OscarItla26/or-inventory-proyecto-final.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/OscarItla26/or-inventory-selenium-tests/issues"
+    "url": "https://github.com/OscarItla26/or-inventory-proyecto-final/issues"
   },
-  "homepage": "https://github.com/OscarItla26/or-inventory-selenium-tests#readme",
+  "homepage": "https://github.com/OscarItla26/or-inventory-proyecto-final#readme",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
